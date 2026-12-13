@@ -1,0 +1,23 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sweep-arch"
+version = "0.1.0"
+description = "A modular cleanup utility for Arch-based Linux distributions."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+sweep = "sweep.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sweep*"]
