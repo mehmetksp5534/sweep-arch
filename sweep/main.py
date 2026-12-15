@@ -12,6 +12,7 @@ from sweep.setup import run_setup
 from sweep.utils.system import get_system_info
 from sweep.config.settings import load_settings, update_setting
 from sweep.scanner import scan_category, format_size
+from sweep.cleaners.planner import create_cleanup_plan
 
 
 app = typer.Typer(
@@ -233,6 +234,81 @@ def scan():
     console.print(
         "[green]Scan finished.[/green] "
         "No files were modified or deleted."
+    )
+
+
+
+@app.command()
+def plan():
+    """Display a proposed cleanup plan without deleting files."""
+
+    cleanup_plan = create_cleanup_plan()
+
+    console.print(
+        Panel(
+            "[bold cyan]Sweep Cleanup Planner[/bold cyan]\n"
+            "Review potential cleanup candidates.",
+            border_style="cyan",
+        )
+    )
+
+    if not cleanup_plan:
+        console.print("[yellow]No cleanup candidates found.[/yellow]")
+        return
+
+    table = Table(title="Cleanup Plan")
+
+    table.add_column("Category", style="cyan")
+    table.add_column("Path", style="dim")
+    table.add_column("Files", justify="right")
+    table.add_column("Size", justify="right")
+    table.add_column("Risk", justify="center")
+
+    total_size = 0
+    total_files = 0
+
+    for item in cleanup_plan:
+        total_size += item["size"]
+        total_files += item["files"]
+
+        risk = item["risk"].capitalize()
+
+        table.add_row(
+            item["description"],
+            item["path"],
+            str(item["files"]),
+            format_size(item["size"]),
+            risk,
+        )
+
+    table.add_section()
+
+    table.add_row(
+        "[bold]Total[/bold]",
+        "",
+        f"[bold]{total_files}[/bold]",
+        f"[bold green]{format_size(total_size)}[/bold green]",
+        "",
+    )
+
+    console.print(table)
+
+    console.print("\n[bold cyan]Cleanup Reasons[/bold cyan]")
+
+    for item in cleanup_plan:
+        console.print(
+            f"\n[cyan]{item['description']}[/cyan]"
+        )
+        console.print(f"  Path: {item['path']}")
+        console.print(f"  Reason: {item['reason']}")
+        console.print(f"  Risk: {item['risk'].capitalize()}")
+
+    console.print(
+        "\n[dim]This is an estimate, not guaranteed reclaimable space.[/dim]"
+    )
+
+    console.print(
+        "[green]No files have been modified or deleted.[/green]"
     )
 
 
