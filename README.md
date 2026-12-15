@@ -156,3 +156,164 @@ Bu proje [LICENSE](LICENSE) dosyasında belirtilen lisans koşulları altında y
 
 - GitHub: [@mehmetksp5534](https://github.com/mehmetksp5534)
 - Proje deposu: [sweep-arch](https://github.com/mehmetksp5534/sweep-arch)
+
+---
+
+# English
+
+**A safe, user-controlled system cleaning tool for Arch-based Linux distributions.**
+
+Sweep is a Python CLI utility designed to help manage unnecessary files, caches, and temporary data that accumulate over time, with the goal of using disk space more efficiently.
+
+Its purpose is not limited to analyzing disk usage. Sweep aims to identify data that may be suitable for cleanup, present a transparent cleanup plan, and make cleanup operations safer and easier to manage.
+
+User control is a core design principle. Protecting personal files, showing what would be affected before cleanup, and requiring explicit user approval are central to the project's approach.
+
+> **Development status:** The scanning module is complete. The cleaning module has not been implemented yet; the current version does not delete any files.
+
+## Core Principles
+
+- **Safety:** Protecting the user's personal files comes first.
+- **User control:** Cleanup operations should never run without user approval.
+- **Transparency:** Sweep should clearly show which files would be affected before cleanup.
+- **Selective cleanup:** Instead of indiscriminately deleting entire cache directories, each category should be evaluated according to its own rules.
+- **Error handling:** Inaccessible files and failed operations should be reported.
+
+## Current Features
+
+### System Scanning
+
+Sweep can currently analyze files and disk usage in the following categories:
+
+| Category | Description |
+|---|---|
+| Pacman Package Cache | Pacman package cache |
+| User Cache | User cache directories |
+| System Logs | System log files |
+| Temporary Files | Temporary files |
+| Thumbnail Cache | Thumbnail cache |
+| Browser Cache | Browser cache |
+
+Scan results include:
+
+- Number of files found
+- Total file size
+- Inaccessible files
+- Scan status for each category
+
+Sweep does not delete or modify files while scanning. It only analyzes the current state of the selected locations. Some locations may be inaccessible due to permission restrictions; these are reported as errors or partial scan results.
+
+## Roadmap
+
+Sweep is being developed incrementally.
+
+- [x] Project structure and initial setup
+- [x] CLI interface
+- [x] System information collection
+- [x] Scanning module
+- [x] Error handling and permission checks
+- [x] Automated tests for the scanning module
+- [ ] Cleanup candidate identification
+- [ ] Cleanup plan and preview
+- [ ] User selection of categories and files
+- [ ] User-approved cleanup operations
+- [ ] Cleanup integrations for Arch-based distributions
+- [ ] Settings and excluded-directory management
+
+*Features that are not yet implemented will be added during development.*
+
+## Installation
+
+Sweep is currently under development. You can clone the source code and run it locally.
+
+### Requirements
+
+- Arch Linux or an Arch-based distribution
+- Python 3
+- pip
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/mehmetksp5534/sweep-arch.git
+cd sweep-arch
+```
+
+### Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+**Bash / Zsh:**
+
+```bash
+source .venv/bin/activate
+```
+
+**Fish:**
+
+```fish
+source .venv/bin/activate.fish
+```
+
+### Install Dependencies
+
+```bash
+pip install -e .
+```
+
+## Usage
+
+Once installed, Sweep can be run from the terminal.
+
+### System Information
+
+```bash
+sweep info
+```
+
+Displays basic information about the system.
+
+### System Scan
+
+```bash
+sweep scan
+```
+
+Scans the configured categories and displays the results in the terminal.
+
+> **Note:** In the current version, `sweep scan` only performs analysis. It does not delete any files.
+
+## Tests
+
+The project uses `pytest` for automated testing.
+
+Run the tests with:
+
+```bash
+pytest -v
+```
+
+The current test suite covers scanning behavior, file-size calculations, symbolic links, duplicate file references, and error handling.
+
+## Technologies
+
+- **Python** — Main programming language
+- **Typer** — Command-line interface
+- **Rich** — Terminal output and presentation
+- **PyYAML** — YAML configuration support
+- **Pytest** — Automated testing
+
+## License
+
+This project is distributed under the terms specified in the [LICENSE](LICENSE) file.
+
+## Developer
+
+**Mehmet**
+
+- GitHub: [@mehmetksp5534](https://github.com/mehmetksp5534)
+- Repository: [sweep-arch](https://github.com/mehmetksp5534/sweep-arch)
